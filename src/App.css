@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+    --color-grey-chez-300: #CBCFCD;
+    --color-grey-chez-400: #9BA19A;
+    --color-grey-chez-500: #8D8B8C;
+    --color-brown-500: #7E7464;
+    --color-dark-500: #23261E;
+    --color-dark-450: hsla(100, 20%, 14%, 0.45);
+
+    /* Sage & Cream wedding theme */
+    --color-cream-100: #FDFBF6;
+    --color-cream-200: #FAF6EE;
+    --color-cream-300: #F3ECDD;
+    --color-sage-100: #EEF1E9;
+    --color-sage-300: #A9BC9C;
+    --color-sage-400: #8AA07C;
+    --color-sage-500: #5F7A5A;
+    --color-sage-600: #4A6247;
+    --color-sage-700: #3A4D38;
+    --color-gold-400: #C9A66B;
+
+    --font-habibi: "Habibi", serif;
+    --font-great-vibes: "Great Vibes", cursive;
+    --max-width-screen-2xl: 1440px;
+    --max-width-screen-xl: 1280px;
+    --max-width-screen-lg: 1024px;
+    --max-width-screen-md: 768px;
+    --max-width-screen-sm: 640px;
+    --grid-template-rows-7: repeat(7, minmax(0, 1fr));
+}
+
+@layer base {
+    html {
+        font-family: "Montserrat", sans-serif;
+        scroll-behavior: smooth;
+    }
+    p {
+        letter-spacing: 0.025em;
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+@layer components {
+    .font-habibi {
+        font-family: "Habibi", serif;
+    }
+    .font-great-vibes {
+        font-family: "Great Vibes", cursive;
+    }
+    .bg-blur-2px {
+        filter: blur(2px);
+    }
+    .mobile-nav-text {
+        @apply text-[16px] md:text-[25px] font-medium;
+    }
+    .section-container {
+        width: 100%;
+        margin-inline: auto;
+        padding-inline: 1rem;
+    }
+    .text-small {
+        @apply text-[10px] lg:text-[12px] font-normal;
+    }
+}
+
+@media (min-width: 640px)  { .section-container { padding-inline: 1.5rem; } }
+@media (min-width: 768px)  { .section-container { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .section-container { padding-inline: 70px; } }
+@media (min-width: 1536px) { .section-container { padding-inline: 200px; } }
+
+:root {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+body {
+    margin: 0;
+    background-color: #FAF6EE;
+}
+#root {
+    width: 100%;
+    min-height: 100svh;
+}
+
+/* Marquee (scrolling text) used in Footer */
+@keyframes marquee {
+    from {
+        transform: translateX(0%);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+.animate-marquee {
+    animation: marquee 15s linear infinite;
+}
+
+/* Scroll fade-in, toggled by FadeInSection via IntersectionObserver */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
